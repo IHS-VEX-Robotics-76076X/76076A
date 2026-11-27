@@ -36,17 +36,4 @@ lemlib::ControllerSettings angular_controller(2, 0, 10, 3, 1, 100, 3, 500, 0);
 // Create the chassis
 lemlib::Chassis chassis(drivetrain, lateral_controller, angular_controller, sensors);
 
-// Initialize function
-void initialize() {
-    pros::lcd::initialize(); 
-    chassis.calibrate(); // This will calibrate your IMU on startup. Keep the robot still!
-    
-    pros::Task screen_task([&]() {
-        while (true) {
-            pros::lcd::print(0, "X: %f", chassis.getPose().x); 
-            pros::lcd::print(1, "Y: %f", chassis.getPose().y); 
-            pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); 
-            pros::delay(20);
-        }
-    });
-}
+
