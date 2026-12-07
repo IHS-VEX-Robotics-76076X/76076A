@@ -6,5 +6,9 @@
 extern pros::MotorGroup left_motor_group;
 extern pros::MotorGroup right_motor_group;
 extern lemlib::Chassis chassis;
-
+extern pros::Motor intake;
+extern pros::Motor claw;
+extern pros::Motor claw_wrist;
+extern pros::Motor cascade;
+extern pros::Controller master;
 #endif
