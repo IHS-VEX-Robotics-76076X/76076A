@@ -2,11 +2,19 @@
 #include "main.h"
 #include "robotConfigs.h"
 
-// Left motor group (Port 20 was conflicting with an encoder, moved to 14)
-pros::MotorGroup left_motor_group({-19, 20}, pros::MotorGears::blue);
+// back, front
+pros::MotorGroup left_motor_group({19, -20}, pros::MotorGears::blue);
 // Right motor group
-pros::MotorGroup right_motor_group({11, -12}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({-11, 12}, pros::MotorGears::blue);
 
+// Intake motor (CHANGE THE PORT to match your robot, a minus sign flips the direction)
+pros::Motor intake(5, pros::MotorGears::green);
+// Lift motor (CHANGE THE PORT to match your robot, a minus sign flips the direction)
+pros::Motor cascade(6, pros::MotorGears::green);
+
+pros::Motor claw(7,pros::MotorGears::green);
+pros::Motor claw_wrist(8,pros::MotorGears::green);
+pros::Controller master(pros::E_CONTROLLER_MASTER);
 // Drivetrain settings
 lemlib::Drivetrain drivetrain(&left_motor_group, 
                               &right_motor_group, 
